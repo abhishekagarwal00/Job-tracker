@@ -1,0 +1,33 @@
+# Local stack: app + MongoDB. No secrets are committed; the Mongo instance is
+# only reachable inside the compose network unless you publish its port.
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      mongo:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017/job-tracker
+      PORT: 4000
+      JOB_KEYWORDS: ${JOB_KEYWORDS:-software engineer,backend developer,full stack developer}
+      FETCH_CRON: ${FETCH_CRON:-0 */6 * * *}
+    ports:
+      - "4000:4000"
+    volumes:
+      - model-cache:/app/node_modules/@xenova/transformers/.cache
+
+volumes:
+  mongo-data:
+  model-cache:

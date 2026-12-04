@@ -1,0 +1,38 @@
+{
+  "name": "job-tracker",
+  "version": "1.2.0",
+  "description": "India-first job aggregator + explainable resume-match scoring + application tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "lint": "eslint .",
+    "test": "node --test",
+    "test:model": "RUN_MODEL_TESTS=1 node --test tests/embeddings.test.js",
+    "check": "npm run lint && npm test",
+    "seed:fetch": "node scripts/fetchOnce.js",
+    "seed:demo": "node scripts/seedDemo.js",
+    "audit:sources": "node scripts/auditSources.js"
+  },
+  "dependencies": {
+    "@xenova/transformers": "^2.17.2",
+    "axios": "^1.7.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.0",
+    "mongoose": "^8.7.0",
+    "multer": "^2.0.0",
+    "node-cron": "^3.0.3",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "nodemon": "^3.1.7",
+    "pdf-lib": "^1.17.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
